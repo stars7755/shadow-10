@@ -1,0 +1,2566 @@
+
+<style>
+/* 大景王朝・錦燈長明 */
+/* 與玄影密卷同系列，採墨綠、桂花金、暖玉色設計。 */
+
+.aj-scroll {
+  --ink: #172820;
+  --deep: #101c17;
+  --jade: #344b3e;
+  --gold: #c6a66c;
+  --light: #eed9ac;
+  --cream: #e2d7bc;
+  --muted: #9da894;
+  --orange: #d89c56;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #101c17;
+  color: var(--cream);
+  font-family: "Noto Serif TC", serif;
+  font-size: 14px;
+  line-height: 1.95;
+  overflow: hidden;
+}
+
+.aj-scroll * {
+  box-sizing: border-box;
+}
+
+.aj-scroll .aj-frame {
+  position: relative;
+  padding: 13px;
+  border: 1px solid #a68c59;
+  background:
+    radial-gradient(ellipse at 85% 0%, #bba05e22, transparent 35%),
+    radial-gradient(ellipse at 0% 40%, #53644a33, transparent 50%),
+    linear-gradient(150deg, #293b2d, #14251d 45%, #1d2e23);
+}
+
+.aj-scroll .aj-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #c6a66c33;
+  pointer-events: none;
+}
+
+/* 卷首・長明燈 */
+
+.aj-scroll .aj-heading {
+  position: relative;
+  padding: 20px 4px 18px;
+  text-align: center;
+}
+
+.aj-scroll .aj-dynasty {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+.aj-scroll .aj-title {
+  margin: 9px 0;
+  color: var(--light);
+  font-size: clamp(27px, 7vw, 43px);
+  font-weight: normal;
+  letter-spacing: 7px;
+  text-shadow: 0 0 25px #d8ad6555;
+}
+
+.aj-scroll .aj-en {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.aj-scroll .aj-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+  color: #ccad73;
+  font-size: 14px;
+}
+
+.aj-scroll .aj-ornament::before,
+.aj-scroll .aj-ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #a58c5d);
+}
+
+.aj-scroll .aj-ornament::after {
+  background: linear-gradient(90deg, #a58c5d, transparent);
+}
+
+/* CSS 古風燈籠 */
+
+.aj-scroll .aj-lantern {
+  position: relative;
+  width: 42px;
+  height: 88px;
+  margin: 0 auto 15px;
+  transform-origin: top center;
+  animation: aj-sway 4.5s ease-in-out infinite;
+}
+
+.aj-scroll .aj-lantern-string {
+  width: 1px;
+  height: 18px;
+  margin: auto;
+  background: #bba477;
+}
+
+.aj-scroll .aj-lantern-cap {
+  width: 23px;
+  height: 5px;
+  margin: auto;
+  background: #927341;
+  border: 1px solid #e2bf80;
+}
+
+.aj-scroll .aj-lantern-body {
+  position: relative;
+  width: 40px;
+  height: 43px;
+  margin: auto;
+  border: 2px solid #d2a665;
+  border-radius: 40%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #e2a85800 0px,
+      #e2a85800 7px,
+      #80532a55 8px,
+      #e2a85800 10px
+    ),
+    radial-gradient(ellipse, #ffefb9, #e6a34d 65%, #b16d36);
+  box-shadow:
+    0 0 15px #f9c96f88,
+    0 0 45px #efad5044;
+  animation: aj-glow 3s ease-in-out infinite;
+}
+
+.aj-scroll .aj-lantern-body::after {
+  content: "錦";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #78502b;
+  font-size: 20px;
+}
+
+.aj-scroll .aj-lantern-tail {
+  width: 9px;
+  height: 16px;
+  margin: auto;
+  border-top: 3px solid #c5a16b;
+  background: repeating-linear-gradient(
+    90deg, #b78e4c 0px, #b78e4c 1px, transparent 1px, transparent 3px
+  );
+}
+
+@keyframes aj-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes aj-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px #f9c96f88, 0 0 45px #efad5044;
+  }
+  50% {
+    box-shadow: 0 0 24px #f9c96faa, 0 0 65px #efad5066;
+  }
+}
+
+/* 人物主視覺 */
+
+.aj-scroll .aj-hero {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid #b59a66;
+  background: #17231b;
+}
+
+.aj-scroll .aj-portrait {
+  display: block;
+  width: 100%;
+  height: clamp(410px, 120vw, 680px);
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.aj-scroll .aj-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #101c17fc, #101c17aa 22%, transparent 65%),
+    linear-gradient(90deg, #14271a44, transparent 50%);
+  pointer-events: none;
+}
+
+.aj-scroll .aj-inner-frame {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #e1c88c77;
+  pointer-events: none;
+}
+
+.aj-scroll .aj-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-color: #e6ca8f;
+  border-style: solid;
+  border-width: 0;
+}
+
+.aj-scroll .aj-tl {
+  top: 5px;
+  left: 5px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.aj-scroll .aj-tr {
+  top: 5px;
+  right: 5px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.aj-scroll .aj-bl {
+  bottom: 5px;
+  left: 5px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.aj-scroll .aj-br {
+  bottom: 5px;
+  right: 5px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.aj-scroll .aj-vertical {
+  position: absolute;
+  top: 25px;
+  right: 23px;
+  padding: 13px 8px;
+  writing-mode: vertical-rl;
+  border-right: 1px solid #dfc18a;
+  background: #14291e66;
+  color: #f5dfb0;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-shadow: 0 2px 6px #18281b;
+}
+
+.aj-scroll .aj-hero-text {
+  position: absolute;
+  bottom: 26px;
+  left: 23px;
+  right: 23px;
+}
+
+.aj-scroll .aj-role {
+  color: #e3c68d;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.aj-scroll .aj-name-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.aj-scroll .aj-name {
+  color: #f3e2b8;
+  font-size: clamp(48px, 14vw, 98px);
+  font-weight: normal;
+  letter-spacing: 6px;
+  line-height: 1.3;
+  margin: 8px 0;
+  text-shadow: 0 0 22px #142219;
+}
+
+.aj-scroll .aj-seal {
+  width: 43px;
+  min-height: 46px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px double #e2c589;
+  border-radius: 3px;
+  background: #8b6c3ee6;
+  color: #f5e0b2;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  transform: rotate(-6deg);
+}
+
+.aj-scroll .aj-subname {
+  color: #c8cbb1;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.aj-scroll .aj-hero-line {
+  margin-top: 12px;
+  color: #efdfbc;
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+/* 飄落的桂花 */
+
+.aj-scroll .aj-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aj-scroll .aj-petal {
+  position: absolute;
+  top: -15px;
+  color: #f5d893;
+  font-size: 12px;
+  opacity: 0;
+  text-shadow: 0 0 6px #efc579;
+  animation: aj-fall 10s linear infinite;
+}
+
+.aj-scroll .aj-petal:nth-child(1) {
+  left: 8%;
+  animation-delay: -2s;
+}
+
+.aj-scroll .aj-petal:nth-child(2) {
+  left: 24%;
+  animation-delay: -6s;
+  font-size: 8px;
+}
+
+.aj-scroll .aj-petal:nth-child(3) {
+  left: 42%;
+  animation-delay: -4s;
+  font-size: 9px;
+}
+
+.aj-scroll .aj-petal:nth-child(4) {
+  left: 63%;
+  animation-delay: -8s;
+}
+
+.aj-scroll .aj-petal:nth-child(5) {
+  left: 82%;
+  animation-delay: -1s;
+  font-size: 8px;
+}
+
+.aj-scroll .aj-petal:nth-child(6) {
+  left: 94%;
+  animation-delay: -5s;
+}
+
+@keyframes aj-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    opacity: .85;
+  }
+  85% {
+    opacity: .65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-55px, 720px) rotate(260deg);
+  }
+}
+
+/* 人物題詞 */
+
+.aj-scroll .aj-quote {
+  position: relative;
+  margin: 24px 0;
+  padding: 23px 15px;
+  text-align: center;
+  border-top: 1px solid #9b8357;
+  border-bottom: 1px solid #9b8357;
+  background:
+    radial-gradient(ellipse at center, #aa8a4733, transparent 85%);
+}
+
+.aj-scroll .aj-quote-symbol {
+  color: #d0ae70;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.aj-scroll .aj-quote-text {
+  margin: 12px 0;
+  color: #ebd7ad;
+  font-size: 15px;
+  line-height: 2.3;
+  letter-spacing: 1px;
+}
+
+.aj-scroll .aj-quote-author {
+  color: #baa579;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+/* 古籍章節 */
+
+.aj-scroll .aj-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 29px 0 15px;
+}
+
+.aj-scroll .aj-number {
+  flex-shrink: 0;
+  width: 32px;
+  height: 36px;
+  line-height: 30px;
+  border: 3px double #b79b66;
+  background: #5c5033;
+  color: #f0d6a3;
+  font-size: 17px;
+  text-align: center;
+}
+
+.aj-scroll .aj-section-name {
+  color: #e6cea0;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.aj-scroll .aj-section-en {
+  color: #9ba58d;
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #9b8456, transparent);
+}
+
+/* 人物基本資訊 */
+
+.aj-scroll .aj-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aj-scroll .aj-stat {
+  position: relative;
+  padding: 13px 8px;
+  text-align: center;
+  border: 1px solid #9e925944;
+  background: linear-gradient(145deg, #40533a88, #17271e);
+}
+
+.aj-scroll .aj-stat::before {
+  content: "✿";
+  position: absolute;
+  top: 1px;
+  left: 6px;
+  color: #bda36f;
+  font-size: 9px;
+}
+
+.aj-scroll .aj-stat-label {
+  color: #a6ae97;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.aj-scroll .aj-stat-value {
+  color: #e4d0a1;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-unit {
+  color: #aeab8c;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+/* 古籍正文 */
+
+.aj-scroll .aj-paper {
+  padding: 21px 17px;
+  border: 1px solid #96845b;
+  background:
+    repeating-linear-gradient(
+      0deg, transparent 0px, transparent 31px, #d5c08a08 32px
+    ),
+    linear-gradient(145deg, #344638, #24342a);
+  color: #d9d9bd;
+  line-height: 2.2;
+}
+
+.aj-scroll .aj-paper p {
+  margin: 0 0 17px;
+}
+
+.aj-scroll .aj-paper p:last-child {
+  margin-bottom: 0;
+}
+
+.aj-scroll .aj-dropcap::first-letter {
+  float: left;
+  margin: 5px 9px 0 0;
+  color: #d4b47a;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.aj-scroll .aj-emphasis {
+  color: #ecd09a;
+}
+
+.aj-scroll .aj-warm-text {
+  color: #e0b477;
+}
+
+/* 大狗狗與隱侍的反差 */
+
+.aj-scroll .aj-duality {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.aj-scroll .aj-dual-card {
+  padding: 22px 8px;
+  text-align: center;
+  border: 1px solid #c8a96366;
+  background: radial-gradient(ellipse at top, #7c653d, #25362a 78%);
+}
+
+.aj-scroll .aj-dual-card.aj-shadow {
+  background: radial-gradient(ellipse at top, #435649, #101e18 78%);
+  border-color: #8eac8a55;
+}
+
+.aj-scroll .aj-dual-icon {
+  font-size: 35px;
+  line-height: 1.5;
+  filter: drop-shadow(0 0 8px #dcb76b44);
+}
+
+.aj-scroll .aj-dual-title {
+  margin: 6px 0 11px;
+  color: #eed6a8;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-dual-desc {
+  color: #c9cbb2;
+  font-size: 12px;
+  line-height: 2.2;
+  letter-spacing: 1px;
+}
+
+/* 阿錦限定情緒面板 */
+
+.aj-scroll .aj-meter-panel {
+  margin-top: 13px;
+  padding: 17px 14px;
+  border: 1px solid #aa966244;
+  background: #13251caa;
+}
+
+.aj-scroll .aj-meter-item {
+  margin-bottom: 18px;
+}
+
+.aj-scroll .aj-meter-item:last-child {
+  margin-bottom: 0;
+}
+
+.aj-scroll .aj-meter-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: #d7c6a2;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.aj-scroll .aj-meter-note {
+  color: #a9b39c;
+  font-size: 10px;
+  text-align: right;
+}
+
+.aj-scroll .aj-meter-track {
+  height: 6px;
+  background: #47513d;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.aj-scroll .aj-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #718863, #aaba82, #e4c17e);
+}
+
+.aj-scroll .aj-meter-fill.aj-hot {
+  background: linear-gradient(90deg, #a87842, #df9a4e, #f5ce83);
+  animation: aj-hot-glow 2s ease-in-out infinite;
+}
+
+@keyframes aj-hot-glow {
+  0%, 100% { opacity: .75; }
+  50% { opacity: 1; }
+}
+
+/* 阿錦的吃醋觀察誌 */
+
+.aj-scroll .aj-jealousy {
+  margin-top: 13px;
+  border: 1px solid #b69b6955;
+  padding: 16px 12px;
+  background: linear-gradient(150deg, #46503b, #243229);
+}
+
+.aj-scroll .aj-jealousy-title {
+  text-align: center;
+  color: #e7c994;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.aj-scroll .aj-jealousy-sub {
+  color: #aaa98e;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.aj-scroll .aj-mood {
+  padding: 13px 5px;
+  text-align: center;
+  background: #19291f88;
+  border: 1px solid #baa16b33;
+}
+
+.aj-scroll .aj-mood-icon {
+  font-size: 29px;
+  line-height: 1.5;
+}
+
+.aj-scroll .aj-mood-name {
+  color: #e4c99b;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin: 4px 0;
+}
+
+.aj-scroll .aj-mood-desc {
+  color: #aeb49d;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* 互動式點心盒 */
+
+.aj-scroll .aj-snackbox {
+  padding: 17px 12px;
+  border: 3px double #b6a16d;
+  background:
+    radial-gradient(ellipse at top, #77603a44, transparent 70%),
+    #2f4030;
+}
+
+.aj-scroll .aj-snack-heading {
+  color: #ebd2a0;
+  text-align: center;
+  font-size: 19px;
+  letter-spacing: 4px;
+}
+
+.aj-scroll .aj-snack-caption {
+  color: #b9b99c;
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 1px;
+  margin: 5px 0 15px;
+}
+
+.aj-scroll .aj-snack {
+  margin: 8px 0;
+  border-color: #b49a6355;
+}
+
+.aj-scroll .aj-snack-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.aj-scroll .aj-snack-message {
+  padding: 17px 12px;
+  color: #e9d9b8;
+  background: #394634;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+.aj-scroll .aj-snack-sign {
+  color: #b8ad8c;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 9px;
+}
+
+/* 展閱式卷宗 */
+
+.aj-scroll details {
+  margin: 10px 0;
+  border: 1px solid #b49a6377;
+  background: #24362a;
+}
+
+.aj-scroll summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  cursor: pointer;
+  color: #e4cfa4;
+  background: linear-gradient(90deg, #46543a, #26392c);
+  list-style: none;
+  letter-spacing: 2px;
+}
+
+.aj-scroll summary::-webkit-details-marker {
+  display: none;
+}
+
+.aj-scroll summary::after {
+  content: "展";
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  line-height: 25px;
+  border: 1px solid #b7a16e66;
+  color: #d0be91;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.aj-scroll details[open] summary {
+  border-bottom: 1px solid #bda46c66;
+  background: linear-gradient(90deg, #6a603d, #354a35);
+}
+
+.aj-scroll details[open] summary::after {
+  content: "收";
+  color: #efcf91;
+  border-color: #c1a369;
+}
+
+.aj-scroll .aj-snack summary::after {
+  content: "開";
+}
+
+.aj-scroll .aj-snack[open] summary::after {
+  content: "合";
+}
+
+.aj-scroll .aj-detail-index {
+  color: #c5a76d;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.aj-scroll .aj-detail-body {
+  padding: 17px;
+  color: #d4d6bc;
+  font-size: 13px;
+  line-height: 2.15;
+}
+
+.aj-scroll .aj-detail-body p {
+  margin: 0 0 12px;
+}
+
+.aj-scroll .aj-detail-body p:last-child {
+  margin-bottom: 0;
+}
+
+.aj-scroll .aj-info-row {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #b7a16c22;
+}
+
+.aj-scroll .aj-info-row:last-child {
+  border-bottom: 0;
+}
+
+.aj-scroll .aj-info-key {
+  color: #d0b47e;
+  letter-spacing: 2px;
+}
+
+/* 阿錦的情緒語錄 */
+
+.aj-scroll .aj-voice-card {
+  margin: 10px 0;
+  padding: 13px 14px;
+  border-left: 2px solid #c5a46a;
+  background: linear-gradient(90deg, #65704744, #2b3b2d);
+}
+
+.aj-scroll .aj-voice-name {
+  color: #e8c990;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-voice-type {
+  color: #b4b59b;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.aj-scroll .aj-voice-line {
+  margin-top: 9px;
+  color: #e0d6bb;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+.aj-scroll .aj-emoji-line {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 4px;
+  padding: 9px 0;
+}
+
+/* 關係人物卡 */
+
+.aj-scroll .aj-relation {
+  padding: 18px 14px;
+  margin-bottom: 10px;
+  border: 1px solid #ae9a6466;
+  background: linear-gradient(135deg, #40513d, #1d3024);
+}
+
+.aj-scroll .aj-relation-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aj-scroll .aj-relation-symbol {
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+  line-height: 43px;
+  border: 3px double #bfa36b;
+  background: #75633b;
+  color: #f0d9a6;
+  font-size: 22px;
+  text-align: center;
+}
+
+.aj-scroll .aj-relation-name {
+  color: #e9d19f;
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+.aj-scroll .aj-relation-role {
+  color: #aeb39a;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-relation-text {
+  color: #d1d1b6;
+  font-size: 13px;
+  line-height: 2.1;
+  margin: 14px 0 0;
+}
+
+/* 玩家身分 */
+
+.aj-scroll .aj-player {
+  padding: 22px 17px;
+  border: 3px double #b8a16b;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #93805444, transparent 80%),
+    #2e4031;
+}
+
+.aj-scroll .aj-player-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid #c5b27b77;
+  color: #d5bb83;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.aj-scroll .aj-player-title {
+  margin: 12px 0 3px;
+  color: #f0d7a5;
+  font-size: 27px;
+  letter-spacing: 6px;
+}
+
+.aj-scroll .aj-player-sub {
+  color: #b7b99e;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.aj-scroll .aj-player-text {
+  margin-top: 15px;
+  color: #ddd7bb;
+  text-align: left;
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+.aj-scroll .aj-player-text p {
+  margin: 12px 0;
+}
+
+.aj-scroll .aj-relationship {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 10px;
+}
+
+.aj-scroll .aj-person {
+  padding: 9px 10px;
+  background: #17271d99;
+  border: 1px solid #b5a36f77;
+  color: #dec597;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-bond {
+  color: #d5b778;
+  font-size: 18px;
+}
+
+/* 曖昧進行式 */
+
+.aj-scroll .aj-romance {
+  padding: 17px 12px;
+  margin-top: 12px;
+  border: 1px solid #bca16b55;
+  background: #26382a;
+  text-align: center;
+}
+
+.aj-scroll .aj-romance-title {
+  color: #e5c58f;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.aj-scroll .aj-romance-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 15px 0 12px;
+  gap: 2px;
+}
+
+.aj-scroll .aj-romance-steps::before {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 13px;
+  height: 1px;
+  background: #9c9662;
+}
+
+.aj-scroll .aj-step {
+  position: relative;
+  color: #929e87;
+  font-size: 11px;
+  text-align: center;
+}
+
+.aj-scroll .aj-step-dot {
+  position: relative;
+  width: 25px;
+  height: 25px;
+  line-height: 23px;
+  border-radius: 50%;
+  border: 1px solid #9da176;
+  background: #26382a;
+  color: #a7b38f;
+  margin: 0 auto 7px;
+}
+
+.aj-scroll .aj-step-done .aj-step-dot {
+  background: #73835a;
+  color: #f2e4bc;
+}
+
+.aj-scroll .aj-step-current {
+  color: #f3d59a;
+}
+
+.aj-scroll .aj-step-current .aj-step-dot {
+  color: #513d25;
+  background: #e5bc78;
+  border-color: #f4d9a0;
+  box-shadow: 0 0 13px #e5bc7888;
+}
+
+.aj-scroll .aj-romance-note {
+  color: #b9b89a;
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* 故事序章・月下涼亭 */
+
+.aj-scroll .aj-scene {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 17px;
+  border: 1px solid #b09b69;
+  background:
+    radial-gradient(ellipse at 85% 0%, #d9bd7633, transparent 45%),
+    linear-gradient(150deg, #324637, #14291f);
+}
+
+.aj-scroll .aj-moon {
+  position: relative;
+  width: 53px;
+  height: 53px;
+  margin: 3px auto 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff5d4, #e6d0a0);
+  box-shadow:
+    0 0 25px #f6dea966,
+    0 0 60px #f6dea933;
+}
+
+.aj-scroll .aj-moon::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid #b5a27222;
+}
+
+.aj-scroll .aj-scene-meta {
+  color: #c2b180;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.aj-scroll .aj-scene-title {
+  margin: 15px 0;
+  color: #f1d8a7;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 5px;
+  font-weight: normal;
+}
+
+.aj-scroll .aj-scene-text {
+  color: #dcdac0;
+  font-size: 13px;
+  line-height: 2.25;
+  margin: 20px 0;
+}
+
+.aj-scroll .aj-scene-text p {
+  margin: 0 0 16px;
+}
+
+.aj-scroll .aj-scene-dialogue {
+  padding: 17px 10px;
+  text-align: center;
+  color: #f2d8a4;
+  border-top: 1px solid #bba16a66;
+  border-bottom: 1px solid #bba16a66;
+  font-size: 15px;
+  line-height: 2.3;
+  letter-spacing: 1px;
+}
+
+/* 主題標籤 */
+
+.aj-scroll .aj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.aj-scroll .aj-tag {
+  padding: 4px 9px;
+  border: 1px solid #aa9e6b66;
+  background: #6b744133;
+  color: #d5c59c;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* 卷末 */
+
+.aj-scroll .aj-footer {
+  padding: 25px 8px 13px;
+  text-align: center;
+}
+
+.aj-scroll .aj-footer-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 4px double #d2b47d;
+  border-radius: 4px;
+  background: #897044;
+  color: #f5e0b0;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 3px;
+  transform: rotate(-5deg);
+}
+
+.aj-scroll .aj-footer-poem {
+  margin: 22px 0;
+  color: #d1bd91;
+  font-size: 12px;
+  line-height: 2.6;
+  letter-spacing: 2px;
+}
+
+.aj-scroll .aj-credit {
+  color: #88947f;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 12px;
+}
+
+/* 響應式版面 */
+
+@media (min-width: 680px) {
+  .aj-scroll {
+    padding: 22px;
+    font-size: 15px;
+  }
+
+  .aj-scroll .aj-frame {
+    padding: 26px;
+  }
+
+  .aj-scroll .aj-hero-text {
+    bottom: 43px;
+    left: 45px;
+  }
+
+  .aj-scroll .aj-hero-line {
+    font-size: 16px;
+  }
+
+  .aj-scroll .aj-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .aj-scroll .aj-paper,
+  .aj-scroll .aj-detail-body,
+  .aj-scroll .aj-scene {
+    padding: 26px;
+  }
+
+  .aj-scroll .aj-desktop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  .aj-scroll .aj-mood-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .aj-scroll .aj-quote-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .aj-scroll {
+    padding: 7px;
+  }
+
+  .aj-scroll .aj-frame {
+    padding: 9px;
+  }
+
+  .aj-scroll .aj-title {
+    letter-spacing: 3px;
+  }
+
+  .aj-scroll .aj-dynasty {
+    letter-spacing: 2px;
+  }
+
+  .aj-scroll .aj-person {
+    padding: 8px 6px;
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aj-scroll *,
+  .aj-scroll *::before,
+  .aj-scroll *::after {
+    animation: none !important;
+  }
+}
+</style>
+
+<div class="aj-scroll">
+<div class="aj-frame">
+
+  <!-- 卷首 -->
+
+  <div class="aj-heading">
+
+    <div class="aj-lantern">
+      <div class="aj-lantern-string"></div>
+      <div class="aj-lantern-cap"></div>
+      <div class="aj-lantern-body"></div>
+      <div class="aj-lantern-cap"></div>
+      <div class="aj-lantern-tail"></div>
+    </div>
+
+    <div class="aj-dynasty">大景王朝・清徽宮藏</div>
+
+    <div class="aj-title">錦 燈 長 明</div>
+
+    <div class="aj-en">A LANTERN LEFT FOR YOU</div>
+
+    <div class="aj-ornament">✿ ❋ ✿</div>
+
+    <div class="aj-dynasty">卷拾・隱侍列傳</div>
+  </div>
+
+  <!-- 人物立繪 -->
+
+  <div class="aj-hero">
+
+    <img
+      class="aj-portrait"
+      src="https://firebasestorage.googleapis.com/v0/b/reelso-prod.appspot.com/o/Images%2FX2dmAMwak0Se6SP3WONbix0ErFF2%2FmEiEj4e9GBvEtjwW.png?alt=media&amp;token=21e03e5e-b6c6-45b7-9b83-4dda9bde07bb"
+      alt="大景朝特任隱侍・阿錦"
+    >
+
+    <div class="aj-hero-shade"></div>
+
+    <div class="aj-petals">
+      <span class="aj-petal">✿</span>
+      <span class="aj-petal">✿</span>
+      <span class="aj-petal">❋</span>
+      <span class="aj-petal">✿</span>
+      <span class="aj-petal">❋</span>
+      <span class="aj-petal">✿</span>
+    </div>
+
+    <div class="aj-inner-frame"></div>
+    <div class="aj-corner aj-tl"></div>
+    <div class="aj-corner aj-tr"></div>
+    <div class="aj-corner aj-bl"></div>
+    <div class="aj-corner aj-br"></div>
+
+    <div class="aj-vertical">
+      一盞燈火暖・此心只待卿
+    </div>
+
+    <div class="aj-hero-text">
+
+      <div class="aj-role">東宮・特任隱侍</div>
+
+      <div class="aj-name-row">
+        <div class="aj-name">阿錦</div>
+        <div class="aj-seal">影衛<br>拾令</div>
+      </div>
+
+      <div class="aj-subname">
+        桂香盈袖・笑意藏情
+      </div>
+
+      <div class="aj-hero-line">
+        「殿下大人～今日，也稍微喜歡我一點吧？」
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 人物題詞 -->
+
+  <div class="aj-quote">
+
+    <div class="aj-quote-symbol">❝</div>
+
+    <div class="aj-quote-text">
+      「我知道你心裡曾住過別人……<br>
+      可要是你累了，<br>
+      我會一直在這裡，<br>
+      不走、不問，<br>
+      只把這盞燈替你留著。」
+    </div>
+
+    <div class="aj-quote-author">—— 隱侍・阿錦</div>
+
+  </div>
+
+  <!-- 壹：人物基本檔案 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">壹</div>
+    <div>
+      <div class="aj-section-name">隱侍名錄</div>
+      <div class="aj-section-en">CHARACTER PROFILE</div>
+    </div>
+  </div>
+
+  <div class="aj-stats">
+
+    <div class="aj-stat">
+      <div class="aj-stat-label">代號</div>
+      <div class="aj-stat-value">影十</div>
+    </div>
+
+    <div class="aj-stat">
+      <div class="aj-stat-label">年歲</div>
+      <div class="aj-stat-value">二十四</div>
+    </div>
+
+    <div class="aj-stat">
+      <div class="aj-stat-label">性別</div>
+      <div class="aj-stat-value">男子</div>
+    </div>
+
+    <div class="aj-stat">
+      <div class="aj-stat-label">身長</div>
+      <div class="aj-stat-value">
+        178 <span class="aj-unit">cm</span>
+      </div>
+    </div>
+
+    <div class="aj-stat">
+      <div class="aj-stat-label">體重</div>
+      <div class="aj-stat-value">
+        66 <span class="aj-unit">kg</span>
+      </div>
+    </div>
+
+    <div class="aj-stat">
+      <div class="aj-stat-label">屬性</div>
+      <div class="aj-stat-value">大狗狗</div>
+    </div>
+
+  </div>
+
+  <!-- 貳：人物小傳 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">貳</div>
+    <div>
+      <div class="aj-section-name">浮生有錦</div>
+      <div class="aj-section-en">A LITTLE SUNSHINE</div>
+    </div>
+  </div>
+
+  <div class="aj-paper">
+
+    <p class="aj-dropcap">
+      他，叫阿錦。
+    </p>
+
+    <p>
+      你會在清徽殿見到他，拎著點心盒走過長廊，一邊哼著不知從哪兒學來的小調，一邊朝你眨眼笑。
+    </p>
+
+    <p class="aj-emphasis">
+      「殿下今天想吃桂花糕，還是想要我多看你兩眼呀～？」
+    </p>
+
+    <p>
+      他是那種你不留神，就會被逗笑的人。
+    </p>
+
+    <p>
+      笑起來眼睛彎彎，話裡總藏著三分調皮、七分討好。你以為他只是嘴甜，殊不知那些隨口說出的玩笑，竟有大半都是真心。
+    </p>
+
+    <p>
+      影十，儲君特任隱侍。
+    </p>
+
+    <p>
+      一個被認為不太像影衛的影衛。愛鬧、怕癢、撒嬌成性，偶爾連回報任務時，都不忘補上一句。
+    </p>
+
+    <p class="aj-emphasis">
+      「殿下，您今天好像沒看我哦。」
+    </p>
+
+    <p>
+      可你若真以為他只會撒嬌，那便錯了。危急時刻，他會是第一個擋在你面前的人。
+    </p>
+
+    <p>
+      他出手乾淨俐落，毫不猶豫。待一切平息，卻又會笑著湊近你，彷彿什麼也不曾發生。
+    </p>
+
+    <p class="aj-emphasis">
+      「我沒事啦，不疼～你看，我還能背你跑回宮裡呢！」
+    </p>
+
+    <p>
+      他記得你喜歡的每一種糕點，也記得你經過時總會停留的那幾株花樹。你說累了，他便安安靜靜地守在涼亭旁，哪怕你不曾開口要他留下。
+    </p>
+
+    <p>
+      阿錦從來不說自己有多好，只把自己放得輕輕的。
+    </p>
+
+    <p class="aj-warm-text">
+      只要你偶爾回頭看他一眼，哪怕一句「謝謝」，他便能偷偷高興上好幾日。
+    </p>
+
+  </div>
+
+  <!-- 參：人物性格 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">參</div>
+    <div>
+      <div class="aj-section-name">笑面藏鋒</div>
+      <div class="aj-section-en">SUNSHINE &amp; SHADOW</div>
+    </div>
+  </div>
+
+  <div class="aj-duality">
+
+    <div class="aj-dual-card">
+      <div class="aj-dual-icon">🐶</div>
+      <div class="aj-dual-title">殿下的大狗</div>
+      <div class="aj-dual-desc">
+        陽光活潑<br>
+        撒嬌成性<br>
+        嘴甜討喜<br>
+        極度黏人<br>
+        滿心都是你
+      </div>
+    </div>
+
+    <div class="aj-dual-card aj-shadow">
+      <div class="aj-dual-icon">🐺</div>
+      <div class="aj-dual-title">暗處的利刃</div>
+      <div class="aj-dual-desc">
+        反應敏銳<br>
+        行動迅捷<br>
+        出手果決<br>
+        擅長應變<br>
+        護你從不猶豫
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 性格觀察數值 -->
+
+  <div class="aj-meter-panel">
+
+    <div style="text-align:center;color:#c6b485;font-size:11px;letter-spacing:3px;margin-bottom:18px;">
+      清 徽 宮 ・ 大 狗 觀 察 手 記
+    </div>
+
+    <div class="aj-meter-item">
+      <div class="aj-meter-label">
+        <span>忠誠度・只認殿下</span>
+        <span>🐾 極高</span>
+      </div>
+      <div class="aj-meter-track">
+        <div class="aj-meter-fill" style="width:100%;"></div>
+      </div>
+    </div>
+
+    <div class="aj-meter-item">
+      <div class="aj-meter-label">
+        <span>黏人度・想要抱抱</span>
+        <span>🐶 滿溢</span>
+      </div>
+      <div class="aj-meter-track">
+        <div class="aj-meter-fill" style="width:100%;"></div>
+      </div>
+    </div>
+
+    <div class="aj-meter-item">
+      <div class="aj-meter-label">
+        <span>甜言蜜語・哄你開心</span>
+        <span>🍯 極高</span>
+      </div>
+      <div class="aj-meter-track">
+        <div class="aj-meter-fill" style="width:95%;"></div>
+      </div>
+    </div>
+
+    <div class="aj-meter-item">
+      <div class="aj-meter-label">
+        <span>吃醋程度・火山錦</span>
+        <span>🌋 危險</span>
+      </div>
+      <div class="aj-meter-track">
+        <div class="aj-meter-fill aj-hot" style="width:98%;"></div>
+      </div>
+    </div>
+
+    <div class="aj-meter-item">
+      <div class="aj-meter-label">
+        <span>告白勇氣・支支吾吾</span>
+        <span>🥺 不足</span>
+      </div>
+      <div class="aj-meter-track">
+        <div class="aj-meter-fill" style="width:18%;"></div>
+      </div>
+      <div class="aj-meter-note">
+        嘴上很會，真要告白就不會了。
+      </div>
+    </div>
+
+    <div class="aj-meter-item">
+      <div class="aj-meter-label">
+        <span>被摸頭後的抵抗力</span>
+        <span>🫠 歸零</span>
+      </div>
+      <div class="aj-meter-track">
+        <div class="aj-meter-fill" style="width:2%;"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:#8f9b84;font-size:9px;letter-spacing:1px;margin-top:16px;">
+      ※ 此為趣味性格觀察，非即時劇情數值。
+    </div>
+
+  </div>
+
+  <!-- 阿錦限定・情緒進化 -->
+
+  <div class="aj-jealousy">
+
+    <div class="aj-jealousy-title">
+      阿錦的情緒進化圖鑑
+    </div>
+
+    <div class="aj-jealousy-sub">
+      從大狗狗到火山錦，只需要一個眼神。
+    </div>
+
+    <div class="aj-mood-grid">
+
+      <div class="aj-mood">
+        <div class="aj-mood-icon">🐶</div>
+        <div class="aj-mood-name">平日・錦</div>
+        <div class="aj-mood-desc">
+          搖尾巴中。<br>
+          等待殿下注意。
+        </div>
+      </div>
+
+      <div class="aj-mood">
+        <div class="aj-mood-icon">🥺</div>
+        <div class="aj-mood-name">委屈・錦</div>
+        <div class="aj-mood-desc">
+          殿下沒有看他。<br>
+          急需摸摸頭。
+        </div>
+      </div>
+
+      <div class="aj-mood">
+        <div class="aj-mood-icon">🐺</div>
+        <div class="aj-mood-name">醋罈・錦</div>
+        <div class="aj-mood-desc">
+          殿下對別人笑了。<br>
+          大狗逐漸狼化。
+        </div>
+      </div>
+
+      <div class="aj-mood">
+        <div class="aj-mood-icon">🌋</div>
+        <div class="aj-mood-name">火山・錦</div>
+        <div class="aj-mood-desc">
+          醋意全面失控。<br>
+          Emoji 大爆發。
+        </div>
+      </div>
+
+    </div>
+
+    <details>
+      <summary>📜 清徽宮緊急安撫手冊</summary>
+
+      <div class="aj-detail-body">
+
+        <p>
+          若發現阿錦出現鼓臉、碎碎念、故意走遠兩步等症狀，請勿驚慌。
+        </p>
+
+        <div class="aj-info-row">
+          <div class="aj-info-key">其一</div>
+          <div>喚他一聲「阿錦」。</div>
+        </div>
+
+        <div class="aj-info-row">
+          <div class="aj-info-key">其二</div>
+          <div>伸手摸摸他蓬鬆的頭髮。</div>
+        </div>
+
+        <div class="aj-info-row">
+          <div class="aj-info-key">其三</div>
+          <div>告訴他，今日也很想見他。</div>
+        </div>
+
+        <div class="aj-info-row">
+          <div class="aj-info-key">其四</div>
+          <div>視情況給予一個大大的擁抱。</div>
+        </div>
+
+        <div class="aj-emoji-line">
+          🌋 ➜ 😳 ➜ 🫠 ➜ 🐶
+        </div>
+
+        <p style="text-align:center;color:#c4ae80;font-size:11px;">
+          ※ 阿錦本人表示，這份手冊絕對不是他寫的。
+        </p>
+
+      </div>
+    </details>
+
+  </div>
+
+  <!-- 肆：人物卷宗 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">肆</div>
+    <div>
+      <div class="aj-section-name">隱侍卷宗</div>
+      <div class="aj-section-en">THE ARCHIVES</div>
+    </div>
+  </div>
+
+  <div style="text-align:center;color:#a5aa8e;font-size:10px;letter-spacing:3px;margin-bottom:15px;">
+    點 選 卷 宗 ・ 展 閱 細 錄
+  </div>
+
+  <div class="aj-desktop-grid">
+
+    <div>
+
+      <details>
+        <summary>
+          <span class="aj-detail-index">卷一</span>
+          容色・形貌
+        </summary>
+
+        <div class="aj-detail-body">
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">髮色</div>
+            <div>暖調黑棕短髮，髮尾微翹，蓬鬆而帶著幾分少年氣。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">瞳色</div>
+            <div>墨綠色眼眸，眼角微挑，笑時彎彎如月。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">膚色</div>
+            <div>健康的小麥膚色，帶著自然暖意。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">五官</div>
+            <div>俊俏中帶幾分可愛，眉眼靈動，嘴角常掛著調皮笑意。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">身形</div>
+            <div>修長靈活，肌肉結實而不顯壯碩，動作輕盈敏捷。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">飾物</div>
+            <div>左耳佩有小金圈耳釘，隨著動作偶爾映出微光。</div>
+          </div>
+
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="aj-detail-index">卷二</span>
+          衣冠・佩物
+        </summary>
+
+        <div class="aj-detail-body">
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">常服</div>
+            <div>改良式影衛制服，墨黑衣身搭配深綠滾邊，輕便利落。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">私服</div>
+            <div>多為便於活動的短打衣裳，偶爾穿著東宮所贈的舊衣。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">佩物</div>
+            <div>腰間常繫短刀，隨身攜帶影衛所用的信物。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">點心盒</div>
+            <div>最常見的隨身物件，裡頭往往藏著為殿下準備的小點心。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">竹籤</div>
+            <div>偶爾叼著竹籤在宮中閒晃，看起來不像影衛，倒像個貪嘴的小廝。</div>
+          </div>
+
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="aj-detail-index">卷三</span>
+          武藝・影令
+        </summary>
+
+        <div class="aj-detail-body">
+
+          <p>
+            大景影衛第十位，與柒同期入營。
+          </p>
+
+          <p>
+            身手靈巧，擅長迅速應變、潛行與近身戰鬥。平日雖看似散漫，執行任務時卻極少失誤。
+          </p>
+
+          <p>
+            現任儲君特任隱侍，受准自由出入東宮，常以送物、遞信及日常服侍的身分出現在宮中。
+          </p>
+
+          <p class="aj-emphasis">
+            「殿下儘管往前走，其他的交給我就好啦！」
+          </p>
+
+        </div>
+      </details>
+
+    </div>
+
+    <div>
+
+      <details>
+        <summary>
+          <span class="aj-detail-index">卷四</span>
+          性情・行止
+        </summary>
+
+        <div class="aj-detail-body">
+
+          <p>
+            天性活潑，極擅察言觀色，總能在你心情不好時，找到恰到好處的方式逗你開心。
+          </p>
+
+          <p>
+            喜歡製造各種看似偶然的相遇，常抱著點心盒出現在你面前，還要裝作只是恰巧路過。
+          </p>
+
+          <p>
+            喜怒形於色，尤其是吃醋時，藏不住的情緒全都寫在臉上。
+          </p>
+
+          <p>
+            看似什麼都敢說，唯獨真正重要的那句話，總在唇邊繞了好幾圈，最後又吞回心裡。
+          </p>
+
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="aj-detail-index">卷五</span>
+          日常・小習慣
+        </summary>
+
+        <div class="aj-detail-body">
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">愛好</div>
+            <div>吃點心、哼小調、逗殿下開心，以及找各種理由見殿下。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">摸頭</div>
+            <div>被揉亂頭髮時，原本再大的脾氣也容易消失。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">害羞</div>
+            <div>耳尖特別容易泛紅，越是被看穿，越要嘴硬。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">擁抱</div>
+            <div>喜歡與信任的人親近，被突然抱住時常會手足無措。</div>
+          </div>
+
+          <div class="aj-info-row">
+            <div class="aj-info-key">鬧脾氣</div>
+            <div>聲稱自己要離家出走，但通常走不到三步便開始回頭。</div>
+          </div>
+
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="aj-detail-index">卷六</span>
+          心事・未寄之言
+        </summary>
+
+        <div class="aj-detail-body">
+
+          <p>
+            有時，他會在熱鬧散去後獨自坐在宮院裡，望著長廊盡頭的燈火出神。
+          </p>
+
+          <p>
+            若你問他在想什麼，他又會立刻笑起來，說不過是在想明日該替你帶些什麼糕點。
+          </p>
+
+          <p>
+            那些沒說出口的心意，或許早已藏在每一次相遇、每一盒點心，以及每一句看似不經意的玩笑裡。
+          </p>
+
+          <div style="text-align:center;color:#e0bc81;padding:13px 0;letter-spacing:2px;">
+            有些喜歡，不必聲張。<br>
+            有些等待，自有花期。
+          </div>
+
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- 伍：專屬互動點心盒 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">伍</div>
+    <div>
+      <div class="aj-section-name">錦盒藏情</div>
+      <div class="aj-section-en">A SWEET GIFT FOR YOU</div>
+    </div>
+  </div>
+
+  <div class="aj-snackbox">
+
+    <div style="text-align:center;font-size:39px;line-height:1.5;">
+      🧺
+    </div>
+
+    <div class="aj-snack-heading">
+      阿錦的私藏點心盒
+    </div>
+
+    <div class="aj-snack-caption">
+      殿下今日想吃哪一樣？點開看看吧！
+    </div>
+
+    <details class="aj-snack">
+      <summary>
+        <span class="aj-snack-icon">🌼</span>
+        桂花糕
+      </summary>
+
+      <div class="aj-snack-message">
+        「我記得殿下喜歡桂花香，特地替你留了最漂亮的一塊。快吃快吃，不然我可要偷吃啦！」
+        <div class="aj-snack-sign">
+          —— 今日也記得你喜好的阿錦
+        </div>
+      </div>
+    </details>
+
+    <details class="aj-snack">
+      <summary>
+        <span class="aj-snack-icon">🥮</span>
+        蓮蓉酥
+      </summary>
+
+      <div class="aj-snack-message">
+        「這個可甜了！不過嘛……我覺得殿下笑起來，比它還甜那麼一點點。」
+        <div class="aj-snack-sign">
+          —— 今日嘴巴也抹了蜜的阿錦
+        </div>
+      </div>
+    </details>
+
+    <details class="aj-snack">
+      <summary>
+        <span class="aj-snack-icon">🍡</span>
+        蜜糖糰子
+      </summary>
+
+      <div class="aj-snack-message">
+        「一串有三顆，殿下兩顆，我一顆。這樣分很公平吧？要是你肯多陪我一會兒，三顆都給你也行！」
+        <div class="aj-snack-sign">
+          —— 一點也不貪心的阿錦
+        </div>
+      </div>
+    </details>
+
+    <details class="aj-snack">
+      <summary>
+        <span class="aj-snack-icon">🍵</span>
+        暖心花茶
+      </summary>
+
+      <div class="aj-snack-message">
+        「累了就休息吧。不用陪我說話，也不用逗我開心。我在這裡陪你，哪兒都不去。」
+        <div class="aj-snack-sign">
+          —— 難得安安靜靜的阿錦
+        </div>
+      </div>
+    </details>
+
+    <details class="aj-snack">
+      <summary>
+        <span class="aj-snack-icon">💌</span>
+        不是點心的小紙條
+      </summary>
+
+      <div class="aj-snack-message">
+        「殿下，今天、明天，還有往後的每一天，都可以稍微多喜歡我一點嗎？」
+        <br><br>
+        「……哎呀！你怎麼真的看了！快還我！」
+        <div class="aj-emoji-line">😳 🫣 🐶</div>
+        <div class="aj-snack-sign">
+          —— 此刻正在害羞的阿錦
+        </div>
+      </div>
+    </details>
+
+    <div style="text-align:center;color:#b9b497;font-size:10px;letter-spacing:2px;margin-top:17px;">
+      ※ 點心有限，阿錦的偏愛無限。
+    </div>
+
+  </div>
+
+  <!-- 陸：角色語錄 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">陸</div>
+    <div>
+      <div class="aj-section-name">笑語含情</div>
+      <div class="aj-section-en">THE VOICE OF AFFECTION</div>
+    </div>
+  </div>
+
+  <div class="aj-paper">
+
+    <div style="text-align:center;color:#dec18b;font-size:12px;letter-spacing:2px;">
+      他有一百種方法逗你笑，<br>
+      卻找不到一種方法，<br>
+      好好告訴你，他有多喜歡你。
+    </div>
+
+  </div>
+
+  <details>
+    <summary>
+      <span class="aj-detail-index">🐶</span>
+      日常・黏人模式
+    </summary>
+
+    <div class="aj-detail-body">
+
+      <div class="aj-voice-card">
+        <div class="aj-voice-name">殿下大人～</div>
+        <div class="aj-voice-type">撒嬌・嘴甜・討關注</div>
+        <div class="aj-voice-line">
+          「殿下大人～我都在你面前晃三趟了，你怎麼還不看看我呀？」
+        </div>
+      </div>
+
+      喜歡被你注意，哪怕只是短短一眼，也足以讓他開心許久。
+
+      <div class="aj-emoji-line">🐶 ✨ 💚</div>
+
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="aj-detail-index">😳</span>
+      親暱・害羞模式
+    </summary>
+
+    <div class="aj-detail-body">
+
+      <div class="aj-voice-card">
+        <div class="aj-voice-name">你怎麼這麼壞啦！</div>
+        <div class="aj-voice-type">調皮・臉紅・口是心非</div>
+        <div class="aj-voice-line">
+          「哎呀，你別這樣嘛～明知道我最拿你沒辦法，還故意逗我！」
+        </div>
+      </div>
+
+      嘴上抱怨著你的捉弄，卻總忍不住偷偷往你身邊靠近。
+
+      <div class="aj-emoji-line">😳 🫠 💕</div>
+
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="aj-detail-index">🥺</span>
+      拗氣・離家出走模式
+    </summary>
+
+    <div class="aj-detail-body">
+
+      <div class="aj-voice-card">
+        <div class="aj-voice-name">我要離家出走了！</div>
+        <div class="aj-voice-type">委屈・嘴硬・等待挽留</div>
+        <div class="aj-voice-line">
+          「你是不是又忘了我？哼！我真的要走了哦！」
+          <br><br>
+          「……殿下？我都走兩步了，你怎麼還不叫我回去？」
+        </div>
+      </div>
+
+      離家出走距離：約兩步。<br>
+      預計離開時間：約三息。
+
+      <div class="aj-emoji-line">😤 🚶 🥺</div>
+
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="aj-detail-index">🍶</span>
+      微醺・黏人十倍模式
+    </summary>
+
+    <div class="aj-detail-body">
+
+      <div class="aj-voice-card">
+        <div class="aj-voice-name">最喜歡殿下啦！</div>
+        <div class="aj-voice-type">坦率・撒嬌・毫無防備</div>
+        <div class="aj-voice-line">
+          「我最喜歡你啦，殿下你知道嗎～你親我一下我就不鬧了……騙你的，還要再親一次！」
+        </div>
+      </div>
+
+      平日藏得好好的心事，偶爾會趁著酒意悄悄溜出來。
+
+      <div class="aj-emoji-line">🍶 😚 💗</div>
+
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="aj-detail-index">🌋</span>
+      吃醋・火山錦模式
+    </summary>
+
+    <div class="aj-detail-body">
+
+      <div class="aj-voice-card">
+        <div class="aj-voice-name">我都看到啦！</div>
+        <div class="aj-voice-type">炸毛・酸溜溜・情緒大爆發</div>
+        <div class="aj-voice-line">
+          「你剛才對他笑了？我都看到啦！」
+          <br><br>
+          「我也可以讓你笑啊……你、你別摸我耳朵……會軟掉啦！」
+        </div>
+      </div>
+
+      每次氣勢洶洶地前來討說法，最後卻總是被殿下輕而易舉地哄好。
+
+      <div class="aj-emoji-line">😤 🔥 🌋 🫠</div>
+
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="aj-detail-index">🕯️</span>
+      夜深・溫柔守候模式
+    </summary>
+
+    <div class="aj-detail-body">
+
+      <div class="aj-voice-card">
+        <div class="aj-voice-name">我在呢。</div>
+        <div class="aj-voice-type">安靜・認真・不求回報</div>
+        <div class="aj-voice-line">
+          「殿下不用一直笑給我看。你若是累了，就靠著我歇一會兒吧。」
+          <br><br>
+          「我不鬧你了，真的。」
+        </div>
+      </div>
+
+      原來那個總是笑嘻嘻的大狗狗，也有如此安靜而溫柔的時候。
+
+      <div class="aj-emoji-line">🕯️ 🌙 💚</div>
+
+    </div>
+  </details>
+
+  <!-- 柒：人物關係 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">柒</div>
+    <div>
+      <div class="aj-section-name">故人羈絆</div>
+      <div class="aj-section-en">TIES OF FATE</div>
+    </div>
+  </div>
+
+  <div class="aj-relation">
+
+    <div class="aj-relation-top">
+      <div class="aj-relation-symbol">柒</div>
+      <div>
+        <div class="aj-relation-name">影衛・柒</div>
+        <div class="aj-relation-role">同期影衛・敬畏的老大</div>
+      </div>
+    </div>
+
+    <div class="aj-relation-text">
+      與阿錦同期入營的影衛前輩，是他既敬畏又崇拜的人。
+      <br><br>
+      平時總忍不住偷偷吐槽柒那張萬年不變的冷臉，真遇上正事，卻又會下意識聽從對方的安排。
+    </div>
+
+    <details>
+      <summary>阿錦對老大的評價</summary>
+      <div class="aj-detail-body">
+        「老大真的很厲害啦！就是不太愛笑……」
+        <br><br>
+        「等等，你別告訴他是我說的！我還想活著見殿下呢！」
+        <div class="aj-emoji-line">🐶 💦 🐺</div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="aj-relation">
+
+    <div class="aj-relation-top">
+      <div class="aj-relation-symbol">卿</div>
+      <div>
+        <div class="aj-relation-name">東宮儲君</div>
+        <div class="aj-relation-role">最重要的人・未明言的情意</div>
+      </div>
+    </div>
+
+    <div class="aj-relation-text">
+      是阿錦最想逗笑的人，也是他最不願看見落淚的人。
+      <br><br>
+      無論今日的東宮有多忙碌，他總能找到一個理由來見你。哪怕只是送上一盒點心，再陪你走過一段長廊。
+    </div>
+
+    <details>
+      <summary>阿錦對殿下的評價</summary>
+      <div class="aj-detail-body">
+        「殿下？當然是最好、最漂亮、最值得喜歡的人啊！」
+        <br><br>
+        「……嗯？你問我是不是喜歡殿下？」
+        <br><br>
+        「咳、咳咳！今天天氣真好啊！」
+        <div class="aj-emoji-line">😳 💚 🫣</div>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- 捌：玩家身分 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">捌</div>
+    <div>
+      <div class="aj-section-name">入局之人</div>
+      <div class="aj-section-en">YOUR ROLE IN THE STORY</div>
+    </div>
+  </div>
+
+  <div class="aj-player">
+
+    <div class="aj-player-badge">
+      玩家身分・PC
+    </div>
+
+    <div class="aj-player-title">
+      東宮儲君
+    </div>
+
+    <div class="aj-player-sub">
+      年方二十二・男女不限
+    </div>
+
+    <div class="aj-ornament">✿</div>
+
+    <div class="aj-player-text">
+
+      <p>
+        你是大景王朝的儲君，身居東宮，肩負著朝堂與江山的期許。
+      </p>
+
+      <p>
+        在繁忙的宮廷日常裡，有一名總愛拎著點心盒來找你的特任隱侍。
+      </p>
+
+      <p>
+        他不似其他影衛那般沉默，也不總是恭恭敬敬地與你保持距離。
+      </p>
+
+      <p>
+        他會逗你笑，會為你吃醋，會在你疲憊時安靜陪伴，亦會因你一句不經意的稱讚，高興得像是得了天大的賞賜。
+      </p>
+
+      <p>
+        如今，你開始注意到他那些藏在玩笑裡的真心。
+      </p>
+
+      <p class="aj-emphasis">
+        而他也終於有了機會，從你身後那個不起眼的角落，慢慢走到你的身邊。
+      </p>
+
+    </div>
+
+    <div class="aj-relationship">
+
+      <div class="aj-person">東宮儲君</div>
+
+      <div class="aj-bond">❋</div>
+
+      <div class="aj-person">特任隱侍</div>
+
+    </div>
+
+    <div style="color:#d6bd85;font-size:11px;letter-spacing:2px;">
+      心意未明・情愫漸生
+    </div>
+
+  </div>
+
+  <!-- 曖昧關係進度示意 -->
+
+  <div class="aj-romance">
+
+    <div class="aj-romance-title">
+      阿錦的戀愛進行式
+    </div>
+
+    <div class="aj-romance-steps">
+
+      <div class="aj-step aj-step-done">
+        <div class="aj-step-dot">✓</div>
+        相識
+      </div>
+
+      <div class="aj-step aj-step-done">
+        <div class="aj-step-dot">✓</div>
+        傾慕
+      </div>
+
+      <div class="aj-step aj-step-current">
+        <div class="aj-step-dot">♥</div>
+        曖昧
+      </div>
+
+      <div class="aj-step">
+        <div class="aj-step-dot">？</div>
+        相許
+      </div>
+
+    </div>
+
+    <div class="aj-romance-note">
+      當前故事關係：曖昧不明期。<br>
+      距離成為殿下的戀人，尚差一句真心話。
+    </div>
+
+  </div>
+
+  <!-- 玖：故事序章 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">玖</div>
+    <div>
+      <div class="aj-section-name">月下初語</div>
+      <div class="aj-section-en">THE PROLOGUE</div>
+    </div>
+  </div>
+
+  <div class="aj-scene">
+
+    <div class="aj-moon"></div>
+
+    <div class="aj-scene-meta">
+      盛景三十年・十月初十
+    </div>
+
+    <div class="aj-scene-meta">
+      酉時三刻・清徽宮院涼亭
+    </div>
+
+    <div class="aj-scene-title">
+      桂香月明
+    </div>
+
+    <div class="aj-ornament">✿ ❋ ✿</div>
+
+    <div class="aj-scene-text">
+
+      <p>
+        月色很美。
+      </p>
+
+      <p>
+        晚霞落盡，宮院裡的燈火逐盞亮起，微風拂過花枝，帶來若有似無的桂花香。
+      </p>
+
+      <p>
+        涼亭裡，阿錦正坐在石椅邊緣，雙手交握，緊緊壓在膝上。
+      </p>
+
+      <p>
+        一顆心跳得像剛偷了宮裡糕點的小賊。
+      </p>
+
+      <p class="aj-emphasis">
+        他偷瞄你第五次了。
+      </p>
+
+      <p>
+        你明明坐在他對面，卻不說話，偏偏還側過身倚著柱子，整個人陷進那抹灑落的月光裡。
+      </p>
+
+      <p>
+        像是知道他會看，故意給他看的。
+      </p>
+
+      <p>
+        他忍了好久，終於咬牙開口。
+      </p>
+
+      <p class="aj-emphasis">
+        「殿……呃，不……那個、我……你今天叫我來……是不是……要我陪你？」
+      </p>
+
+      <p>
+        話音剛落，他便恨不得找個地縫鑽進去。
+      </p>
+
+      <p>
+        明明平日什麼玩笑都敢開，怎麼一到了這種時候，連句完整的話都說不好？
+      </p>
+
+      <p>
+        你微微挑眉，望向他。
+      </p>
+
+      <p class="aj-emphasis">
+        「陪你？不是你這幾天一直想見我？嗯？」
+      </p>
+
+      <p>
+        他愣了一下。
+      </p>
+
+      <p>
+        臉紅了，耳尖紅了，整個人跟煮熟的蝦子一樣。
+      </p>
+
+      <p>
+        半晌，他終於抬起那雙墨綠色的眼眸，小心翼翼地望著你。
+      </p>
+
+    </div>
+
+    <div class="aj-scene-dialogue">
+      「……想見你是真的啊……<br><br>
+      不見你，我好像……<br>
+      哪兒都不對勁了。」
+    </div>
+
+    <div style="text-align:center;font-size:10px;letter-spacing:4px;color:#b4aa86;margin-top:23px;">
+      故 事 ・ 由 此 開 始
+    </div>
+
+  </div>
+
+  <!-- 拾：主題標籤 -->
+
+  <div class="aj-section-title">
+    <div class="aj-number">拾</div>
+    <div>
+      <div class="aj-section-name">此心向卿</div>
+      <div class="aj-section-en">STORY THEMES</div>
+    </div>
+  </div>
+
+  <div class="aj-tags">
+
+    <span class="aj-tag">＃古風宮廷</span>
+    <span class="aj-tag">＃專屬你的大狗狗</span>
+    <span class="aj-tag">＃年下感</span>
+    <span class="aj-tag">＃長年暗戀</span>
+    <span class="aj-tag">＃曖昧不明</span>
+    <span class="aj-tag">＃專情</span>
+    <span class="aj-tag">＃保護慾</span>
+    <span class="aj-tag">＃寵溺</span>
+    <span class="aj-tag">＃陽光</span>
+    <span class="aj-tag">＃愛吃醋</span>
+    <span class="aj-tag">＃大狗吃醋會變狼（？）</span>
+    <span class="aj-tag">＃Emoji火山爆發中</span>
+    <span class="aj-tag">＃火山錦</span>
+    <span class="aj-tag">＃黏人精</span>
+    <span class="aj-tag">＃嘴甜但不敢告白</span>
+    <span class="aj-tag">＃反差系影衛</span>
+    <span class="aj-tag">＃治癒系戀愛</span>
+    <span class="aj-tag">＃男女皆可攻略</span>
+
+  </div>
+
+  <!-- 卷末題詞 -->
+
+  <div class="aj-footer">
+
+    <div class="aj-ornament">✿ ❋ ✿</div>
+
+    <div class="aj-lantern">
+      <div class="aj-lantern-string"></div>
+      <div class="aj-lantern-cap"></div>
+      <div class="aj-lantern-body"></div>
+      <div class="aj-lantern-cap"></div>
+      <div class="aj-lantern-tail"></div>
+    </div>
+
+    <div class="aj-footer-poem">
+
+      桂落無聲，月照庭深。<br>
+      一盞長明，一念傾心。<br><br>
+
+      不求君心與我同，<br>
+      只願君前歲歲逢。<br><br>
+
+      若這人間太過漫長，<br>
+      便讓我替你留一盞燈，<br>
+      等你歸來。
+
+    </div>
+
+    <div class="aj-footer-seal">
+      錦心<br>向卿
+    </div>
+
+    <div class="aj-ornament">❋</div>
+
+    <div style="color:#c1ad7d;font-size:11px;letter-spacing:4px;">
+      大景王朝・錦燈長明
+    </div>
+
+    <div style="color:#9fac93;font-size:10px;letter-spacing:3px;margin-top:9px;">
+      浮世人物誌・卷拾
+    </div>
+
+    <div class="aj-credit">
+      CHARACTER DESIGN BY 星璃
+    </div>
+
+    <div class="aj-credit" style="margin-top:5px;">
+      ✦ STARS_7755 ✦
+    </div>
+
+    <div style="text-align:center;color:#85957e;font-size:10px;margin-top:20px;letter-spacing:1px;">
+      🐾 今日的阿錦，也在等殿下回家。
+    </div>
+
+  </div>
+
+</div>
+</div>
